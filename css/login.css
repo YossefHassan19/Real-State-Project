@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #1e293b; background: #fafaf9; }
+.login-layout { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.login-panel { padding: 32px clamp(24px, 5vw, 80px); display: flex; flex-direction: column; }
+.brand { color: #1e293b; font-size: 26px; font-weight: 700; text-decoration: none; }
+.login-content { width: 100%; max-width: 420px; margin: auto; padding: 48px 0; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #7c3aed; }
+h1 { margin: 12px 0; font-size: clamp(36px, 4vw, 54px); letter-spacing: -.045em; }
+.intro, .back-link { color: #64748b; }
+.intro { margin: 0 0 32px; line-height: 1.5; }
+.fields { display: grid; gap: 12px; }
+label { font-size: 14px; font-weight: 700; }
+input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; background: white; color: #1e293b; font: inherit; padding: 15px; margin-bottom: 8px; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+button { border: 0; border-radius: 10px; background: #7c3aed; color: white; font: inherit; font-weight: 700; padding: 16px; cursor: pointer; }
+button:hover { background: #6d28d9; }
+#notice { color: #b91c1c; font-size: 14px; margin: 0; }
+.back-link { display: inline-block; margin-top: 28px; text-decoration: none; font-size: 14px; }
+.back-link:hover { color: #7c3aed; }
+.property-panel { min-height: 440px; background: linear-gradient(0deg, #0f172acc, transparent 65%), url('../images/hero.png') center / cover; display: flex; align-items: flex-end; padding: clamp(28px, 5vw, 80px); color: white; }
+.property-caption { max-width: 460px; }
+.property-caption .eyebrow { color: #e9d5ff; }
+.property-caption h2 { font-size: clamp(36px, 4vw, 60px); letter-spacing: -.04em; margin: 12px 0; }
+.property-caption p:last-child { line-height: 1.6; }
+@media (max-width: 760px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .property-panel { min-height: 220px; }
+  .login-content { padding: 48px 0; }
+}
+[hidden] { display: none !important; }
+.remember { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-bottom: 8px; }
+.remember input { width: auto; margin: 0; }
+.switch { font-size: 14px; color: #64748b; margin-bottom: 0; }
+.switch button { background: none; color: #7c3aed; padding: 0 4px; }
+.switch button:hover { background: none; text-decoration: underline; }

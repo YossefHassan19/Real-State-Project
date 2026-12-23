@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | EliteHomes</title>
+    <link rel="stylesheet" href="./css/login.css" />
+  </head>
+  <body>
+    <main class="login-layout">
+      <section class="login-panel" aria-labelledby="login-title">
+        <a class="brand" href="./index.html">EliteHomes</a>
+        <div class="login-content">
+          <p class="eyebrow">MEMBER AREA</p>
+          <h1 id="login-title">Welcome back</h1>
+          <p class="intro" id="intro">Sign in to your EliteHomes account.</p>
+          <form class="fields" id="authForm">
+            <label for="name" class="signup-only" hidden>Full name</label>
+            <input id="name" class="signup-only" type="text" autocomplete="name" placeholder="Your name" hidden disabled />
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required />
+            <label class="remember"><input id="remember" type="checkbox" /> Remember me</label>
+            <button id="submitButton" type="submit">Sign in</button>
+            <p id="notice" role="alert" hidden></p>
+          </form>
+          <p class="switch"><span id="switchText">New here?</span> <button id="switchMode" type="button">Create an account</button></p>
+          <a class="back-link" href="./index.html">← Back to home</a>
+        </div>
+      </section>
+      <aside class="property-panel" aria-label="EliteHomes property showcase">
+        <div class="property-caption">
+          <p class="eyebrow">ELITEHOMES</p>
+          <h2>Find your place.</h2>
+          <p>Explore exceptional homes and discover where you belong.</p>
+        </div>
+      </aside>
+    </main>
+    <script src="./js/auth.js"></script>
+    <script>
+      if (Auth.currentUser()) location.replace("./index.html");
+
+      const $ = (id) => document.getElementById(id);
+      let signup = false;
+
+      $("switchMode").addEventListener("click", function () {
+        signup = !signup;
+        document.querySelectorAll(".signup-only").forEach((el) => (el.hidden = !signup));
+        $("name").disabled = !signup;
+        $("name").required = signup;
+        $("password").autocomplete = signup ? "new-password" : "current-password";
+        $("login-title").textContent = signup ? "Create account" : "Welcome back";
+        $("intro").textContent = signup ? "Join EliteHomes in a few seconds." : "Sign in to your EliteHomes account.";
+        $("submitButton").textContent = signup ? "Create account" : "Sign in";
+        $("switchText").textContent = signup ? "Already have an account?" : "New here?";
+        this.textContent = signup ? "Sign in" : "Create an account";
+        $("notice").hidden = true;
+      });
+
+      $("authForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        $("notice").hidden = true;
+        try {
+          if (signup) {
+            if (!$("name").value.trim()) throw new Error("Enter your name.");
+            await Auth.register($("name").value, $("email").value, $("password").value, $("remember").checked);
+          } else {
+            await Auth.login($("email").value, $("password").value, $("remember").checked);
+          }
+          location.href = "./index.html";
+        } catch (error) {
+          $("notice").textContent = error.message;
+          $("notice").hidden = false;
+        }
+      });
+    </script>
+  </body>
+</html>
